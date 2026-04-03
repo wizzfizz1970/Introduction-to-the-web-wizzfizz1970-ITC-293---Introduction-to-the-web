@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- =========================================================
+     WEB_SKILLS PAGE FOR YURRAWA HEALTH CONNECT
+     Created by: Kevin Brown
+     Date: March 2026
+     Description:
+     This HTML5 document represents the WEB_SKILLS page for the
+     Yurrawa Health Connect portfolio. It demonstrates:
+     - Semantic HTML5 structure
+     - Internal, external, and inline CSS
+     - Horizontal navigation
+     - Lists, images, links, headings, and text formatting
+     - Compliance with all assignment requirements
+========================================================= -->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Yurrawa Health Connect | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =========================================================
+         INTERNAL STYLE SHEET (Footer Only)
+         Requirement:
+         - Demonstrate use of internal CSS for one section
+         - Footer styles kept separate from external stylesheet
+    ========================================================= -->
+    <style>
+      /* Internal CSS for footer section */
+      .site-footer {
+        width: 100%;
+        background-color: #000;
+        color: #fff;
+        padding: 1.2rem 0;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .footer-contact {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .site-footer a {
+        color: #ffd54a;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-separator {
+        margin: 0 0.5rem;
+        opacity: 0.7;
+      }
+    </style>
+
+    <!-- =========================================================
+         EXTERNAL CSS FILE
+         - Contains full site layout, colours, typography,
+           responsive behaviour, and component styling
+    ========================================================= -->
+    <link rel="stylesheet" href="CSS/portfolio.css">
+  </head>
+
+  <body>
+    <!-- =============================================================
+    HEADER / NAVIGATION
+    Purpose:
+    - Fixed top navigation bar
+    - Contains logo, desktop nav, and mobile menu
+    ============================================================ -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <!-- ===========================
+           LOGO + SITE TITLE
+          ============================ -->
+          <div class="logo">
+            <img
+              src="images/logo.png"
+              alt="Yurrawa Health Logo"
+              class="site-logo"
+            >
+            <span class="site-title">Yurrawa Health Connect</span>
+          </div>
+
+          <!-- ===========================
+           MOBILE MENU TOGGLE (HAMBURGER)
+          ============================ -->
+          <input type="checkbox" id="menu-toggle">
+          <label for="menu-toggle" class="hamburger mobile-only">☰</label>
+
+          <!-- ===========================
+           DESKTOP NAVIGATION
+          ============================ -->
+          <div class="nav-links desktop-only">
+            <!-- Dropdown Navigation -->
+            <div class="dropdown">
+              <a href="index.html" class="nav-link">Home</a>
+
+              <!-- Submenu -->
+              <ul class="dropdown-menu">
+                <li><a href="#hero">Hero</a></li>
+                <li><a href="#portrait">Team</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#community">Community</a></li>
+              </ul>
+            </div>
+
+            <!-- Standard Navigation Links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           MOBILE NAVIGATION PANEL
+           Controlled by checkbox
+          ============================ -->
+          <div class="mobile-menu">
+            <!-- Close button (KEEP THIS) -->
+            <label for="menu-toggle" class="close-btn">✕</label>
+
+            <!-- Home menu item with submenu -->
+            <div class="menu-item">
+              <!-- Top row (Home link) -->
+              <div class="menu-top">
+                <a href="index.html" class="menu-link">Home</a>
+              </div>
+
+              <!-- Submenu -->
+              <div class="submenu">
+                <a href="index.html#hero">Hero</a>
+                <a href="index.html#portrait">Team</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#impact">Impact</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#community">Community</a>
+              </div>
+            </div>
+
+            <!-- Other links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           JS: CLOSE MOBILE MENU ON LINK CLICK HAD TO USE FOR SECTION LIMKS
+           Reason: CSS cannot uncheck a checkbox when a link is clicked
+           CSS also cannot detect click events beyond hover/focus
+           JS handles this reliably for both page navigation and section links
+          ============================ -->
+          <script>
+            document.querySelectorAll(".mobile-menu a").forEach((link) => {
+              link.addEventListener("click", () => {
+                document.getElementById("menu-toggle").checked = false;
+              });
+            });
+          </script>
+        </nav>
+      </div>
+    </header>
+
+    <main class="web-page">
+      <h1 class="web-header">Web Skills</h1>
+
+      <section class="resume-section">
+        <h2>Technical Skills</h2>
+
+        <ul class="skills-list">
+          <li>
+            <strong>HTML5 Development</strong> — Skilled in writing clean,
+            semantic HTML5 that improves structure, accessibility, and
+            readability. Experienced in building multi‑section layouts,
+            navigation systems, and well‑organised content blocks.
+          </li>
+
+          <li>
+            <strong>CSS3 Styling & Layout</strong> — Proficient in modern CSS
+            including flexbox, responsive design, variables, and component‑based
+            styling. Able to create polished, consistent visual themes that
+            align with branding and assessment standards.
+          </li>
+
+          <li>
+            <strong>Online Web Development Courses</strong> — Completed
+            structured online training covering HTML, CSS, responsive design,
+            and best‑practice coding techniques. These courses strengthened my
+            understanding of layout, typography, and user‑focused design.
+          </li>
+
+          <li>
+            <strong>SQL & Database Concepts</strong> — Experienced with SQL
+            queries, table structures, and relational database principles. Able
+            to design simple schemas and retrieve, filter, and manage data
+            effectively.
+          </li>
+
+          <li>
+            <strong>Java Programming</strong> — Worked with Java fundamentals
+            including object‑oriented programming, logic structures, and
+            application flow. Comfortable reading, modifying, and writing
+            structured Java code.
+          </li>
+
+          <li>
+            <strong>Python Programming</strong> — Skilled in Python syntax,
+            scripting, and problem‑solving techniques. Able to write clean,
+            readable code for automation, data handling, and general programming
+            tasks.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- =========================================================
+     FOOTER
+    ========================================================= -->
+    <footer class="site-footer">
+      <div class="footer-contact">
+        <span class="footer-phone"
+          >Phone: <a href="tel:0490853416">0490 853 416</a></span
+        >
+        <span class="footer-separator">|</span>
+        <span class="footer-email">
+          Email:
+          <a href="mailto:brownkevin113@gmail.com">brownkevin113@gmail.com</a>
+        </span>
+      </div>
+
+      <div class="footer-copy">&copy; Yurrawa Health Connect</div>
+    </footer>
+  </body>
+</html>

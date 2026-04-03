@@ -1,0 +1,1088 @@
+/* =========================================================
+   ROOT DESIGN SYSTEM
+   ---------------------------------------------------------
+   Centralised variables defining the entire colour palette,
+   spacing scale, radii, and layout constants. Ensures
+   consistency, maintainability, and rapid theme updates.
+========================================================= */
+
+:root {
+
+  /* -----------------------------
+     CORE COLOUR PALETTE
+     ----------------------------- */
+
+  --color-bg-dark:        #11263A;   /* deep blue background for hero + insights */
+  --color-bg-black:       #000000;   /* pure black used for header/nav backgrounds */
+
+  --color-bg-grey-light:  #e6e6e6;   /* light grey used for services section */
+  --color-bg-grey-mid:    #bfbfbf;   /* mid grey used for impact + community */
+  --color-bg-portrait:    #D3D3D3;   /* portrait section background tone */
+
+  --color-accent-gold:    #FFD54A;   /* gold highlight for emphasis + hover states */
+  --color-accent-red:     #9A4A48;   /* red tone used for impact flip cards */
+
+  --color-text-light:     #ffffff;   /* primary light text for dark backgrounds */
+  --color-text-soft:      #dcdcdc;   /* softer secondary text for readability */
+  --color-text-grey:      #cccccc;   /* metadata grey for dates + subtle text */
+  --color-text-black:     #000000;   /* black text for light backgrounds */
+
+  --color-divider:        #333;      /* dark grey divider lines + subtle borders */
+
+  /* Utility colours */
+  --color-black:          #000;      /* utility black */
+  --color-white:          #fff;      /* utility white */
+
+  /* -----------------------------
+     LAYOUT WIDTHS
+     ----------------------------- */
+
+  --max-width-container:  1440px;    /* global content max width */
+  --max-width-hero:       1200px;    /* hero inner container width */
+  --max-width-portrait:   960px;     /* portrait image + text width */
+
+  /* -----------------------------
+     SPACING SCALE
+     ----------------------------- */
+
+  --space-xs: 5px;        /* extra small spacing */
+  --space-sm: 10px;       /* small spacing */
+  --space-md: 20px;       /* medium spacing */
+  --space-lg: 40px;       /* large spacing */
+  --space-xl: 60px;       /* extra large spacing */
+  --space-xxl: 80px;      /* extra‑extra large spacing */
+
+  /* -----------------------------
+     BORDER RADII
+     ----------------------------- */
+
+  --radius-sm: 6px;       /* small rounded corners */
+  --radius-md: 10px;      /* medium rounded corners */
+  --radius-lg: 14px;      /* large rounded corners */
+
+  /* -----------------------------
+     SHADOWS
+     ----------------------------- */
+
+  --shadow-soft: 0 0 25px rgba(255, 213, 74, 0.4); /* soft gold glow */
+}
+
+/* =========================================================
+   GLOBAL RESET & BASE TYPOGRAPHY
+   ---------------------------------------------------------
+   Establishes consistent defaults across browsers and sets
+   global typography + layout behaviour.
+========================================================= */
+
+* {
+  margin: 0;                               /* remove default margins */
+  padding: 0;                              /* remove default padding */
+  box-sizing: border-box;                  /* include padding in element size */
+}
+
+html {
+  scroll-behavior: smooth;                 /* Makes for smooth scroll to sections*/
+}
+
+body {
+  padding-top: 80px;                       /* space for fixed header */
+  font-family: Arial, Helvetica, sans-serif; /* clean sans-serif stack */
+  background-color: var(--color-bg-dark);  /* global dark background */
+  color: var(--color-text-light);          /* default light text */
+}
+
+.container {
+  max-width: var(--max-width-container);   /* prevent overly wide layouts */
+  margin: 0 auto;                          /* center container */
+  padding: 0 var(--space-md);              /* side spacing */
+}
+
+.left-text   { text-align: left; }         /* utility alignment */
+.center-text { text-align: center; }
+.right-text  { text-align: right; }
+
+#hero, #portrait, #insights,
+#impact, #services, #community {
+  scroll-margin-top: 85px;                 /* offset for fixed header */
+}
+
+
+
+/* =========================================================
+   HEADER + NAVIGATION
+   ---------------------------------------------------------
+   Fixed header with horizontal navigation, logo area, and
+   responsive behaviour for desktop + mobile.
+========================================================= */
+
+header {
+  position: fixed;                         /* stays at top during scroll */
+  top: 0; left: 0;                          /* anchor to viewport */
+  width: 100%;                             /* full width */
+  background: var(--color-bg-black);       /* black header background */
+  border-bottom: 1px solid var(--color-divider); /* subtle divider */
+  z-index: 9999;                           /* ensure header stays above all */
+}
+
+/* =========================================================
+   DESKTOP NAVIGATION LINKS 
+========================================================= */
+.nav {
+  display: flex;                           /* horizontal layout */
+  justify-content: space-between;          /* logo left, links right */
+  align-items: center;                     /* vertical centering */
+  width: 100%;                             /* full width of header */
+  padding-right: var(--space-md);          /* optional right spacing */
+  color: #fff;
+}
+/* =========================================================
+   LOGO AND SITE TITLE
+========================================================= */
+.logo {
+  display: flex;                           /* flex layout for logo + text */
+  align-items: center;                     /* vertically center */
+  gap: var(--space-sm);                    /* space between logo and text */
+}
+
+.site-logo {
+  width: 85px;                             /* fixed width for logo image */
+}
+
+.site-title {
+  font-size: 1.6rem;                       /* readable size for site title */
+  font-weight: bold;                       /* bold for emphasis */
+  color: var(--color-text-light);          /* white text on dark header */
+  letter-spacing: 1px;                     /* slight spacing between letters */
+}
+
+
+
+.nav-links {
+  display: flex;
+  gap: 24px;               /* spacing between links */
+  align-items: center;  
+  
+}
+.nav-link {
+  text-decoration: none;                 /* remove underline */
+  color: var(--color-text-light);        /* white text */
+  font-size: 1rem;                       /* consistent size */
+  transition: color 0.2s ease;           /* smooth hover */
+}
+
+.nav-link:hover {
+  color: var(--color-accent-gold);         /* gold highlight on hover */
+}
+
+/* =========================================================
+   DROPDOWN MENU
+========================================================= */
+.dropdown {
+  position: relative;                      /* container for absolute dropdown menu */
+}
+
+.dropdown-menu {
+  position: absolute;                      /* position below parent */
+  top: 100%;                               /* align directly under parent */
+  left: 0;                                 /* align to left edge */
+  background: var(--color-bg-black);       /* match header background */
+  list-style-type: none;                   /* remove bullets */
+  padding: 15px 30px;                      /* inner spacing */
+  border-radius: var(--radius-sm);         /* rounded corners */
+  display: none;                           /* hidden by default */
+  font-size: 0.9rem;                       /* slightly smaller font */
+}
+
+.dropdown-menu li {
+  margin: 14px 0;                          /* vertical spacing between menu items */
+}
+
+.dropdown-menu a {
+  color: var(--color-text-light);          /* white text */
+  text-decoration: none;                   /* remove underline */
+}
+
+.dropdown-menu a:hover {
+  color: var(--color-accent-gold);         /* gold highlight on hover */
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;                          /* show menu on hover */
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+#menu-toggle {
+  display: none;                           /* hide checkbox toggle */
+}
+
+.hamburger {
+  font-size: 2rem;                         /* large hamburger icon */
+  color: var(--color-text-light);          /* white icon */
+  cursor: pointer;                         /* pointer cursor on hover */
+  display: none;                           /* only visible on mobile via media query */
+}
+
+.hamburger:hover {
+  color: var(--color-accent-gold);         /* gold highlight on hover */
+  transform: scale(1.1);                   /* slightly enlarge icon */
+}
+
+/* Mobile menu overlay */
+.mobile-menu {
+  position: fixed;                         /* overlay entire viewport */
+  top: 0;                                  /* top edge */
+  left: 0;                                 /* left edge */
+  width: 100%;                             /* full width */
+  height: 100%;                            /* full height */
+  background: var(--color-bg-dark);        /* deep blue background */
+  display: flex;                           
+  flex-direction: column;                  /* stack menu items vertically */
+  align-items: center;                     /* center horizontally */
+  justify-content: center;                 /* center vertically */
+  gap: 28px;                               /* spacing between links */
+  transform: translateX(100%);             /* hide menu offscreen initially */
+  transition: transform 0.3s ease;         /* smooth slide animation */
+  z-index: 999;                            /* above content but below header */
+}
+
+/* Mobile menu links */
+.mobile-menu a {
+  color: var(--color-text-light);          /* white text */
+  font-size: 1.6rem;                       /* large tap targets */
+  text-decoration: none;                   /* remove underline */
+}
+
+/* Mobile menu close button */
+.close-btn {
+  position: absolute;                      /* position top right */
+  top: 25px;                               /* distance from top */
+  right: 25px;                             /* distance from right */
+  font-size: 2.2rem;                       /* large icon */
+  color: var(--color-text-light);          /* white */
+  cursor: pointer;                         /* pointer on hover */
+}
+
+/* Slide menu into view when checkbox is checked */
+#menu-toggle:checked ~ .mobile-menu {
+  transform: translateX(0);                /* slide menu onscreen */
+}
+
+/* =========================================================
+   MOBILE MENU LINKS + SUBMENU
+========================================================= */
+.menu-link {
+  color: var(--color-text-light);          /* white text */
+  text-decoration: none;                   /* remove underline */
+  padding: 10px 0;                         /* vertical spacing */
+  font-size: 1.1rem;                       /* readable size */
+}
+
+.menu-top {
+  display: flex;                           /* flex layout for top row */
+  justify-content: space-between;          /* space Home + arrow apart */
+  align-items: center;                     /* vertical centering */
+}
+
+.submenu {
+  display: none;                           /* hide submenu by default */
+  flex-direction: column;                  /* stack submenu links */
+  padding-left: 15px;                      /* indent submenu links */
+}
+
+.submenu a {
+  color: var(--color-text-soft);           /* muted grey text */
+  padding: 6px 0;                          /* vertical spacing */
+  text-decoration: none;                   /* remove underline */
+  font-size: 1.2rem;                       /* readable submenu font */
+}
+
+.submenu a:hover {
+  color: var(--color-accent-gold);         /* gold highlight on hover */
+}
+
+/* Show submenu on hover (desktop), focus (keyboard), or active (mobile click) */
+.menu-item:hover .submenu,
+.menu-item:focus-within .submenu,
+.menu-item.active .submenu {
+  display: flex;                           /* reveal submenu */
+}
+
+/* Arrow toggle for submenu */
+.submenu-toggle {
+  color: var(--color-text-light);          /* white arrow */
+  cursor: pointer;                         /* pointer cursor */
+}
+
+/* =========================================================
+   RESPONSIVE DISPLAY HELPERS
+========================================================= */
+.desktop-only { display: flex; }           /* visible on desktop */
+.mobile-only  { display: none; }           /* hidden until mobile view */
+/* =========================================================
+   HERO SECTION
+   ---------------------------------------------------------
+   Large introductory banner with two‑column layout on
+   desktop and stacked layout on mobile.
+========================================================= */
+
+.hero {
+  max-width: 95%;                           /* slight inset from edges */
+  background-color: var(--color-bg-dark);   /* dark theme background */
+  padding: 90px 0 110px 80px;               /* premium vertical spacing */
+  display: flex;                             /* center inner container */
+  justify-content: center;                   /* horizontal centering */
+}
+
+.hero-inner {
+  display: flex;                             /* side‑by‑side layout */
+  justify-content: space-between;            /* space text + image */
+  gap: var(--space-lg);                      /* breathing room */
+  max-width: var(--max-width-hero);          /* prevent overly wide hero */
+  width: 100%;                               /* full width */
+  padding: 0 var(--space-md);                /* balanced padding */
+}
+
+.hero-text {
+  max-width: 600px;                          /* readable line length */
+}
+
+.hero-title {
+  font-size: 3.2rem;                         /* large impactful heading */
+  line-height: 1.15;                         /* tight spacing */
+  margin-bottom: 22px;                       /* spacing below title */
+  color: var(--color-text-light);            /* strong contrast */
+}
+
+.hero-title span {
+  color: var(--color-accent-gold);           /* gold highlight */
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;                        /* comfortable reading size */
+  line-height: 1.6;                          /* improved readability */
+  max-width: 520px;                          /* prevent long lines */
+  color: var(--color-text-soft);             /* softer secondary text */
+  text-align: justify;                       /* required for assessment */
+}
+
+.video-link {
+  text-decoration: none;                     /* remove underline */
+  font-weight: bold;                         /* emphasise link */
+}
+
+.video-link:hover {
+  color: var(--color-text-light);            /* white hover */
+  text-decoration: underline;                /* underline appears */
+  text-decoration-color: var(--color-accent-gold); /* gold underline */
+}
+
+.hero-image {
+  display: flex;                             /* center image container */
+  justify-content: center;                   /* horizontal centering */
+}
+
+.hero-photo {
+  width: 100%;                               /* responsive scaling */
+  height: 450px;                             /* fixed height */
+  object-fit: cover;                         /* clean cropping */
+  border-radius: var(--radius-md);           /* soft rounded corners */
+}
+
+/* =========================================================
+   PORTRAIT SECTION
+   ---------------------------------------------------------
+   Large portrait image with light background for contrast.
+========================================================= */
+
+.portrait {
+  width: 100%;                               /* full‑width section */
+  background: var(--color-bg-portrait);      /* light grey background */
+  padding: var(--space-xl) 0;                /* balanced vertical spacing */
+}
+
+.portrait-image {
+  width: 100%;                               /* responsive scaling */
+  max-width: var(--max-width-portrait);      /* prevent oversized image */
+  max-height: 600px;                         /* maintain aspect ratio */
+  object-fit: cover;                         /* clean cropping */
+  display: block;                            /* remove inline spacing */
+  margin: 0 auto;                            /* center image */
+}
+
+.portrait-body h2 {
+  font-family: "Playfair Display", Georgia, serif; /* elegant serif heading */
+  margin: 60px 0 20px;                       /* spacing above + below */
+  color: var(--color-text-black);            /* strong contrast */
+  font-size: 2.2rem;                         /* prominent heading */
+  font-weight: 700;                          /* bold emphasis */
+  text-align: center;                        /* centered heading */
+}
+
+.portrait-body p {
+  max-width: var(--max-width-portrait);      /* match image width */
+  margin: 0 auto;                            /* center text block */
+  font-size: 1.1rem;                         /* comfortable reading size */
+  line-height: 1.6;                          /* improved readability */
+  color: var(--color-text-black);            /* high contrast text */
+}
+
+.highlight-word {
+  color: var(--color-accent-gold);           /* gold emphasis */
+}
+
+/* =========================================================
+   INSIGHTS SECTION
+   ---------------------------------------------------------
+   Featured article + supporting grid in a two‑column layout.
+========================================================= */
+
+.insights {
+  max-width: 100%;                           /* full width */
+  background-color: var(--color-bg-dark);    /* dark theme */
+  width: 90%;                                /* slight inset */
+  margin: 15px auto;                         /* center section */
+  padding: var(--space-md);                  /* internal spacing */
+}
+
+.insights-header {
+  text-align: center;                        /* centered heading */
+  margin-bottom: 60px;                       /* spacing before content */
+}
+
+.insights-header h2 {
+  font-family: "Playfair Display", Georgia, serif; /* elegant serif */
+  font-size: 2.6rem;                         /* large heading */
+  font-weight: 700;                          /* strong emphasis */
+  color: var(--color-text-light);            /* white text */
+}
+
+.insights-layout {
+  display: grid;                             /* two‑column layout */
+  grid-template-columns: 1.2fr 1fr;          /* featured article larger */
+  gap: var(--space-lg);                      /* spacing between columns */
+}
+
+.insights-feature .insight-image {
+  width: 100%;                               /* responsive scaling */
+  height: 450px;                             /* large visual impact */
+  object-fit: cover;                         /* clean cropping */
+  border-radius: var(--radius-md);           /* rounded corners */
+}
+
+.insight-title {
+  font-size: 1.6rem;                         /* larger than grid titles */
+  color: var(--color-text-light);            /* white text */
+  margin-top: 6px;                           /* spacing below image */
+}
+
+.date {
+  font-size: 0.9rem;                         /* subtle metadata */
+  color: var(--color-text-grey);             /* soft grey */
+}
+
+.insights-grid {
+  display: grid;                             /* two‑column grid */
+  grid-template-columns: 1fr 1fr;            /* equal columns */
+  gap: 22px;                                 /* spacing between cards */
+}
+
+.insight-card img {
+  width: 100%;                               /* responsive scaling */
+  height: 140px;                             /* smaller thumbnails */
+  object-fit: cover;                         /* clean cropping */
+  border-radius: var(--radius-md);           /* rounded corners */
+}
+
+.insight-card h4 {
+  font-size: 1.05rem;                        /* smaller grid title */
+  color: var(--color-text-light);            /* white text */
+}
+
+/* =========================================================
+   IMPACT SECTION
+   ---------------------------------------------------------
+   Flip‑card grid with 3D rotation for achievements.
+========================================================= */
+
+.impact {
+  background: var(--color-bg-grey-mid);      /* mid grey background */
+  padding: var(--space-xxl) var(--space-md); /* generous spacing */
+}
+
+#impact-heading {
+  margin-bottom: 60px;                       /* spacing before grid */
+  font-family: "Playfair Display", Georgia, serif; /* elegant serif */
+  font-size: 2.8rem;                         /* large heading */
+  font-weight: 700;                          /* strong emphasis */
+  color: var(--color-text-black);            /* black text */
+  text-align: center;                        /* centered heading */
+}
+
+.impact-grid {
+  display: flex;                             /* flexible layout */
+  flex-wrap: wrap;                           /* wrap on smaller screens */
+  justify-content: center;                   /* center cards */
+  gap: var(--space-lg);                      /* spacing between cards */
+  max-width: var(--max-width-portrait);      /* prevent overly wide grid */
+  margin: 0 auto;                            /* center grid */
+}
+
+.impact-card {
+  width: 420px;                              /* consistent card width */
+  height: 340px;                             /* fixed height for flip */
+  perspective: 1000px;                       /* enable 3D effect */
+}
+
+.impact-card-inner {
+  position: relative;                        /* stack front/back */
+  width: 100%; height: 100%;                 /* fill card */
+  transition: transform 0.6s ease;           /* smooth flip */
+  transform-style: preserve-3d;              /* enable 3D faces */
+}
+
+.impact-card:hover .impact-card-inner {
+  transform: rotateY(180deg);                /* flip on hover */
+}
+
+.impact-card-front,
+.impact-card-back {
+  position: absolute;                        /* stack faces */
+  width: 100%; height: 100%;                 /* full coverage */
+  padding: 35px;                             /* internal spacing */
+  border-radius: var(--radius-lg);           /* rounded corners */
+  backface-visibility: hidden;               /* hide mirrored text */
+  display: flex;                             /* vertical layout */
+  flex-direction: column;
+  align-items: center;                       /* center content */
+}
+
+.impact-card-front {
+  background: var(--color-accent-red);       /* deep red tone for front face */
+  color: var(--color-text-light);            /* white text for strong contrast */
+  border: 3px solid var(--color-accent-gold);/* gold border for premium styling */
+}
+
+.impact-card-back {
+  background: var(--color-accent-red);       /* same red for consistent flip effect */
+  color: var(--color-text-light);            /* white text for readability */
+  transform: rotateY(180deg);                /* pre‑rotated for flip animation */
+  justify-content: flex-start;               /* align bullet list at top */
+  padding-top: 45px;                          /* spacing above list */
+}
+
+.impact-logo {
+  width: 95px;                               /* icon size for visual balance */
+  margin-bottom: 20px;                       /* spacing below icon */
+}
+
+.impact-list {
+  list-style: none;                          /* remove default bullets */
+  padding: 0;                                /* reset padding */
+  margin-top: 10px;                          /* spacing above list */
+  width: 100%;                               /* full width for alignment */
+  display: flex;                             /* vertical list layout */
+  flex-direction: column;
+  gap: 22px;                                 /* spacing between items */
+}
+
+.impact-list li {
+  position: relative;                        /* anchor custom bullet */
+  padding-left: 30px;                        /* space for bullet */
+  font-size: 18px;                           /* readable size */
+  line-height: 1.4;                          /* comfortable spacing */
+}
+
+.impact-list li::before {
+  content: "";                               /* custom bullet element */
+  position: absolute;                        /* position bullet */
+  left: 0; top: 6px;                         /* align bullet */
+  width: 16px; height: 16px;                 /* bullet size */
+  background: var(--color-accent-gold);      /* gold bullet for emphasis */
+}
+
+/* =========================================================
+   SERVICES SECTION
+   ---------------------------------------------------------
+   Clean list of service cards with dark backgrounds and
+   gold index numbers for hierarchy.
+========================================================= */
+
+.services {
+  width: 100%;                               /* full‑width section */
+  padding: var(--space-lg) var(--space-md);  /* balanced spacing */
+  background: var(--color-bg-grey-light);    /* light grey background */
+  display: flex;                             /* vertical layout */
+  flex-direction: column;
+  align-items: center;                       /* center cards */
+}
+
+.services-title {
+  font-size: 2.8rem;                         /* large section heading */
+  font-weight: 700;                          /* strong emphasis */
+  text-align: center;                        /* centered heading */
+  color: var(--color-text-black);            /* black text for contrast */
+  padding-bottom: var(--space-lg);           /* spacing before cards */
+}
+
+.service-item {
+  width: 85%;                                /* inset for clean margins */
+  display: flex;                             /* align index + text */
+  align-items: center;                       /* vertical centering */
+  background: var(--color-bg-black);         /* dark card background */
+  padding: 25px 30px;                        /* internal spacing */
+  border-radius: var(--radius-md);           /* rounded corners */
+  margin-bottom: 10px;                       /* spacing between cards */
+}
+
+.service-index {
+  font-size: 2.4rem;                         /* large gold index */
+  font-weight: 700;                          /* bold emphasis */
+  color: var(--color-accent-gold);           /* gold accent */
+  margin-right: 25px;                        /* spacing from text */
+}
+
+.service-body h3 {
+  font-size: 1.8rem;                         /* clear service title */
+  font-weight: 600;                          /* strong emphasis */
+  margin-bottom: 10px;                       /* spacing before text */
+  color: var(--color-text-light);            /* white text for contrast */
+}
+
+.service-body p {
+  font-size: 1.05rem;                        /* readable description */
+  line-height: 1.55;                         /* comfortable spacing */
+  color: var(--color-text-soft);             /* soft grey text */
+}
+
+.service-body a h3:hover {
+  color: var(--color-text-light) !important; /* white hover */
+  text-decoration-color: var(--color-text-light); /* white underline */
+  cursor: pointer;                           /* indicate interactivity */
+}
+
+.text-underline {
+  text-decoration-line: underline;           /* underline style */
+  text-decoration-color: var(--color-accent-gold); /* gold underline */
+  text-decoration-thickness: 2px;            /* thicker underline */
+}
+
+.divider {
+  width: 100%;                               /* full‑width line */
+  height: 1px;                               /* thin divider */
+  background: var(--color-divider);          /* dark grey divider */
+  margin: 15px 0 25px;                       /* spacing above/below */
+}
+
+/* =========================================================
+   COMMUNITY TESTIMONIALS
+   ---------------------------------------------------------
+   Three testimonials with circular images and quotes.
+========================================================= */
+
+.community {
+  width: 100%;                               /* full‑width section */
+  background: var(--color-bg-grey-light);      /* mid grey background */
+  padding: var(--space-xxl) var(--space-md); /* generous spacing */
+  text-align: center;                        /* center content */
+}
+
+.community-title {
+  font-size: 2.8rem;                         /* large heading */
+  font-weight: 700;                          /* strong emphasis */
+  font-family: "Playfair Display", Georgia, serif; /* elegant serif */
+  color: var(--color-text-black);            /* black text */
+  margin-bottom: 60px;                       /* spacing before grid */
+  text-decoration-line: overline;            /* decorative overline */
+  text-decoration-color: var(--color-text-black); /* black line */
+  text-decoration-thickness: 2px;            /* thicker line */
+  padding-top: 20px;                         /* spacing above line */
+}
+
+.community-grid {
+  display: flex;                             /* horizontal layout */
+  justify-content: space-between;            /* space testimonials */
+  gap: var(--space-lg);                      /* spacing between items */
+  max-width: 1100px;                         /* prevent overly wide grid */
+  margin: 0 auto;                            /* center grid */
+}
+
+.testimonial {
+  text-align: center;                        /* center each testimonial */
+}
+
+.testimonial-line {
+  width: 100%;                               /* full‑width line */
+  height: 2px;                               /* line thickness */
+  background: var(--color-text-black);       /* black line */
+  margin-bottom: 20px;                       /* spacing before quote */
+}
+
+.quote {
+  font-size: 1rem;                           /* readable quote size */
+  line-height: 1.55;                         /* comfortable spacing */
+  color: var(--color-text-black);            /* black text */
+  margin-bottom: 25px;                       /* spacing below quote */
+  min-height: 120px;                         /* consistent card height */
+}
+
+.testimonial-image {
+  width: 110px;                              /* fixed image size */
+  height: 110px;                             /* square for circle */
+  border-radius: 50%;                        /* perfect circle */
+  object-fit: cover;                         /* clean cropping */
+  margin-bottom: 15px;                       /* spacing below image */
+  border: 3px solid var(--color-text-black); /* strong black border */
+}
+
+.testimonial-name {
+  font-size: 1.3rem;                         /* name size */
+  font-weight: 700;                          /* bold emphasis */
+  color: var(--color-text-black);            /* black text */
+}
+
+.testimonial-role {
+  color: var(--color-text-black);            /* consistent palette */
+}
+
+/* ----------------------------------------------------
+   ABOUT PAGE CONTAINER (centers inner content)
+---------------------------------------------------- */
+.container-about {    
+    max-width: var(--max-width-container);   /* limit inner content width for readability */
+    margin: 0 auto;                          /* center the container horizontally */
+    
+}
+
+.container-about h1{
+  padding-top: 30px;                         /* spacing above the main heading */
+  color: var(--color-accent-gold);           /* gold heading colour for branding */
+}
+
+.justify-text {
+    text-align: justify;                     /* justify text edges for clean alignment */
+    text-justify: inter-word;                /* distribute spacing evenly between words */
+}
+
+
+/* ----------------------------------------------------
+   BIO SECTIONS (full-width blocks)
+---------------------------------------------------- */
+.bio-section {
+    width: 100%;                             /* allows background colour to span full width */
+    display: flex;                           /* enables flexbox layout */
+    align-items: center;                     /* vertically center inner content */
+    justify-content: center;                 /* center the inner container horizontally */
+    
+}
+
+/* Section 2 + Section 3 use black background */
+.section-2,
+.section-3 {
+    background-color: var(--color-text-black); /* dark background for contrast */
+}
+
+.section-1 h2,
+.section-2 h2,
+.section-3 h2 {
+  color: var(--color-accent-gold);           /* gold headings for visual consistency */
+}
+
+.section-2 p,
+.section-3 p {
+  color: var(--color-white);                 /* white text for readability on dark background */
+}
+
+/* Section 4 + Section 5 use grey background */
+.section-4,
+.section-5 {
+    background-color: var(--color-text-grey); /* light grey background for softer sections */
+}
+
+.section-4 h2,
+.section-5 h2 {
+  color: var(--color-text-black);            /* dark headings for contrast on grey */
+}
+
+.section-4 p,
+.section-5 p {
+  color: var(--color-text-black);            /* dark text for readability */
+}
+
+
+/* ----------------------------------------------------
+   INNER CONTENT LAYOUT (inside container-about)
+---------------------------------------------------- */
+.bio-section .container-about {
+    display: flex;                           /* flex layout for image + text */
+    align-items: center;                     /* vertically align items */
+    justify-content: space-between;          /* space between image and text */
+    gap: 2rem;                               /* spacing between columns */
+}
+
+.bio-section img {
+    width: 275px;                            /* fixed width for consistent image size */
+    height: 275px;                           /* fixed height for uniformity */
+    border-radius: 10px;                     /* rounded corners for softer look */
+    object-fit: cover;                       /* crop images cleanly without distortion */
+    padding-bottom: 40px;
+    padding-top: 40px;
+  }
+
+.bio-section div {
+    width: 80%;                              /* text column width */
+    font-size: 1.2rem;                       /* readable text size */
+    line-height: 1.6;                        /* comfortable line spacing */
+}
+.bio-section:last-of-type .container-about {
+    padding-bottom: 0px;
+}
+
+
+/* ----------------------------------------------------
+   IMAGE POSITIONING VARIANTS
+---------------------------------------------------- */
+.right-img .container-about {
+    flex-direction: row;                     /* image on the right, text on the left */
+}
+
+.left-img .container-about {
+    flex-direction: row-reverse;             /* image on the left, text on the right */
+}
+
+/* =========================================================
+   RESUME PAGE STYLING
+   Applies to: kb_A2_resume.html
+   Structure: Header > Sections > Lists > Typography
+========================================================= */
+
+/* Main wrapper */
+.resume-page {
+  max-width: 800px;                               /* sets readable page width */
+  margin: 3rem auto 3rem auto;                    /* centers page + top/bottom spacing */
+  padding: 0 2rem;                                /* horizontal inner spacing */
+  line-height: 1.6;                               /* improves text readability */
+}
+
+/* Page heading */
+.resume-header h1 {
+  font-size: 3rem;                                /* large main title */
+  margin-bottom: 0.5rem;                          /* spacing below heading */
+  color: var(--color-accent-gold, #003366);        /* gold heading colour */
+  text-align: center;                             /* centers the main title */
+  padding-bottom: 30px;                           /* extra spacing below title */
+}
+
+.resume-header p {
+  margin: 0.3rem 0;                               /* tight spacing for contact lines */
+  font-size: 1.2rem;                              /* readable contact text */
+}
+
+.resume-header a {
+  color: var(--color-accent-gold);                /* gold colour for links */
+}
+
+/* Section headings */
+.resume-section h2 {
+  font-size: 2rem;                                /* section title size */
+  margin-top: 3rem;                               /* spacing above each section */
+  margin-bottom: 1rem;                            /* spacing below section title */
+  color: var(--color-accent-gold);                /* gold section headings */
+  border-bottom: 3px solid var(--accent, #ffd54a);/* gold underline */
+  padding-bottom: 0.3rem;                         /* spacing between text and underline */
+}
+
+/* Experience job titles */
+.resume-section h3 {
+  font-size: 1.4rem;                              /* job title size */
+  margin-bottom: 0.2rem;                          /* tight spacing below job title */
+  color: var(--color-accent-red);                 /* red job titles */
+}
+
+/* Experience date text */
+.resume-section em {
+  font-style: italic;                             /* italicised dates */
+  color: var(--color-white);                      /* white date text */
+}
+
+/* Ordered lists (Skills section) */
+.resume-section ol {
+  list-style-type: upper-roman;                   /* Roman numeral numbering */
+  margin-left: 2rem;                              /* indent for clean alignment */
+}
+
+/* Unordered lists */
+.resume-section ul {
+  margin-left: 1.5rem;                            /* indent for bullet lists */
+  padding-left: 0;                                /* removes default padding */
+}
+
+.resume-section ul li {
+  margin-bottom: 0.4rem;                          /* spacing between bullet items */
+  font-size: 1.1rem;                              /* readable bullet text */
+}
+
+/* Article spacing */
+.resume-section article {
+  margin-bottom: 1.8rem;                          /* spacing between experience entries */
+}
+
+/* =========================================================
+   WEB SKILLS PAGE LAYOUT
+========================================================= */
+.web-page {
+  max-width: 800px;                         /* full page width */
+  margin: 3rem auto;                         /* center the page */
+  padding: 0 2rem;                           /* inner spacing */
+  text-align: center;                        /* center headings + list */
+}
+
+/* Page heading */
+.web-header {
+  font-size: 2.5rem;                           /* large page title */
+  margin-bottom: 1rem;                       /* spacing below */
+  color: var(--color-accent-gold);           /* gold heading */
+  padding-bottom: 20px;                      /* spacing */
+  border-bottom: 3px solid var(--accent);    /* gold underline */
+}
+
+/* Section heading */
+.resume-section h2 {
+  text-align: left;                        /* center section title */
+}
+
+.resume-section strong{
+  color: var(--color-accent-red);
+}
+
+/* Skills list */
+.skills-list {                           
+  padding: 0;                                /* remove padding */
+  max-width: 900px;                          /* narrower for readability */
+  margin: 0 auto;                            /* center the list block */
+  text-align: left;                          /* keep text readable */  
+}
+
+.skills-list li {
+  margin-bottom: 40px; 
+  margin-top: 40px;                    /* spacing between points */
+  font-size: 1rem;                         /* readable text */
+  line-height: 1.8;                          /* clean spacing */
+  text-align: justify;                     /* justify all skill text */
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — RESUME PAGE
+   Adjusts spacing and typography for smaller screens
+========================================================= */
+@media (max-width: 768px) {
+
+  .resume-page {
+    padding: 0 1rem;                           /* reduce side padding */
+  }
+
+  .resume-header h1 {
+    font-size: 2.4rem;                         /* smaller main heading */
+  }
+
+  .resume-section h2 {
+    font-size: 1.7rem;                         /* smaller section titles */
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — ABOUT PAGE BIO SECTIONS
+   Stacks image + text vertically on smaller screens
+========================================================= */
+@media (max-width: 900px) {
+
+  .bio-section .container-about {
+    flex-direction: column;                    /* stack image + text */
+    text-align: center;                        /* center text for readability */
+  }
+
+  .bio-section img,
+  .bio-section div {
+    width: 100%;                               /* full width elements */
+  }
+
+  .left-text,
+  .right-text {
+    text-align: center;                        /* center text blocks */
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — HERO + INSIGHTS SECTIONS
+   Tablet/mobile layout adjustments for homepage
+========================================================= */
+@media (max-width: 900px) {
+
+  .hero-inner {
+    flex-direction: column;                    /* stack hero text + image */
+    text-align: center;                        /* center hero text */
+  }
+
+  .hero-subtitle {
+    text-align: center;                        /* center subtitle */
+  }
+
+  .insights-layout {
+    grid-template-columns: 1fr;                /* single column layout */
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;                /* single column grid */
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE NAVIGATION + COMMUNITY SECTION
+   Applies to screens under 800px
+========================================================= */
+@media (max-width: 800px) {
+
+  .desktop-only { 
+    display: none;                             /* hide desktop nav */
+  }
+
+  .mobile-only  { 
+    display: block;                            /* show mobile nav */
+  }
+
+  .hero-inner {
+    flex-direction: column;                    /* stack hero layout */
+    gap: 30px;                                 /* spacing between items */
+  }
+
+  .community-grid {
+    flex-direction: column;                    /* stack testimonials */
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   Applies to screens under 600px
+========================================================= */
+@media (max-width: 600px) {
+
+  .contact-section {
+    padding: 60px 15px;                        /* tighter spacing */
+  }
+
+  .contact-section h2 {
+    font-size: 2rem;                           /* smaller heading */
+  }
+}
+

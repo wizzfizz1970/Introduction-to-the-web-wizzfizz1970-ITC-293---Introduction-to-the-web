@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- =========================================================
+     ABOUT PAGE FOR YURRAWA HEALTH CONNECT
+     Created by: Kevin Brown
+     Date: March 2026
+     Description:
+     This HTML5 document represents the ABOUT page for the
+     Yurrawa Health Connect portfolio. It demonstrates:
+     - Semantic HTML5 structure
+     - Internal, external, and inline CSS
+     - Horizontal navigation
+     - Lists, images, links, headings, and text formatting
+     - Compliance with all assignment requirements
+========================================================= -->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Yurrawa Health Connect | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =========================================================
+         INTERNAL STYLE SHEET (Footer Only)
+         Requirement:
+         - Demonstrate use of internal CSS for one section
+         - Footer styles kept separate from external stylesheet
+    ========================================================= -->
+    <style>
+      /* Internal CSS for footer section */
+      
+      .site-footer {              
+        width: 100%;
+        background-color: #000;
+        color: #fff;
+        padding: 1.2rem 0;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .footer-contact {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .site-footer a {
+        color: #ffd54a;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-separator {
+        margin: 0 0.5rem;
+        opacity: 0.7;        
+      }
+    </style>
+
+    <!-- =========================================================
+         EXTERNAL CSS FILE
+         - Contains full site layout, colours, typography,
+           responsive behaviour, and component styling
+    ========================================================= -->
+    <link rel="stylesheet" href="CSS/portfolio.css">
+  </head>
+  <body>
+    <!-- =============================================================
+    HEADER / NAVIGATION
+    Purpose:
+    - Fixed top navigation bar
+    - Contains logo, desktop nav, and mobile menu
+    ============================================================ -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <!-- ===========================
+           LOGO + SITE TITLE
+          ============================ -->
+          <div class="logo">
+            <img
+              src="images/logo.png"
+              alt="Yurrawa Health Logo"
+              class="site-logo"
+            >
+            <span class="site-title">Yurrawa Health Connect</span>
+          </div>
+
+          <!-- ===========================
+           MOBILE MENU TOGGLE (HAMBURGER)
+          ============================ -->
+          <input type="checkbox" id="menu-toggle">
+          <label for="menu-toggle" class="hamburger mobile-only">☰</label>
+
+          <!-- ===========================
+           DESKTOP NAVIGATION
+          ============================ -->
+          <div class="nav-links desktop-only">
+            <!-- Dropdown Navigation -->
+            <div class="dropdown">
+              <a href="index.html" class="nav-link">Home</a>
+
+              <!-- Submenu -->
+              <ul class="dropdown-menu">
+                <li><a href="#hero">Hero</a></li>
+                <li><a href="#portrait">Team</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#community">Community</a></li>
+              </ul>
+            </div>
+
+            <!-- Standard Navigation Links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           MOBILE NAVIGATION PANEL
+           Controlled by checkbox
+          ============================ -->
+          <div class="mobile-menu">
+            <!-- Close button (KEEP THIS) -->
+            <label for="menu-toggle" class="close-btn">✕</label>
+
+            <!-- Home menu item with submenu -->
+            <div class="menu-item">
+              <!-- Top row (Home link) -->
+              <div class="menu-top">
+                <a href="index.html" class="menu-link">Home</a>
+              </div>
+
+              <!-- Submenu -->
+              <div class="submenu">
+                <a href="index.html#hero">Hero</a>
+                <a href="index.html#portrait">Team</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#impact">Impact</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#community">Community</a>
+              </div>
+            </div>
+
+            <!-- Other links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           JS: CLOSE MOBILE MENU ON LINK CLICK HAD TO USE FOR SECTION LIMKS
+           Reason: CSS cannot uncheck a checkbox when a link is clicked
+           CSS also cannot detect click events beyond hover/focus
+           JS handles this reliably for both page navigation and section links
+          ============================ -->
+          <script>
+            document.querySelectorAll(".mobile-menu a").forEach((link) => {
+              link.addEventListener("click", () => {
+                document.getElementById("menu-toggle").checked = false;
+              });
+            });
+          </script>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ABOUT PAGE WRAPPER -->
+    <div class="container-about">
+      <!-- Page Heading -->
+      <h1 class="center-text">About Me</h1>
+
+      <!-- SECTION 1 — Horses (default background) -->
+      <section class="bio-section right-img section-1">
+        <div class="container-about">
+          <div class="left-text justify-text">
+            <h2 class="center-text">My Horses</h2>
+            <p>
+              I grew up owning horses and had five in total. Their names were
+              Solo, Mr. Ed, Smokey and the Bandit, and Al. My personal horse was
+              Solo. Due to a riding accident and falling from a horse, part of
+              my hip bone was later used to reconstruct my collarbone.
+            </p>
+          </div>
+          <img src="images/horse.png" alt="Horse running in a paddock">
+        </div>
+      </section>
+
+      <!-- SECTION 2 — Bakery (FULL-WIDTH GREY BACKGROUND) -->
+      <section class="bio-section left-img section-2">
+        <div class="container-about">
+          <div class="right-text justify-text">
+            <h2 class="center-text">Family Bakery</h2>
+            <p>
+              When I was growing up, we owned a family bakery, and I started in
+              the business at a young age. I became a qualified baker by the age
+              of 18.
+            </p>
+          </div>
+          <img src="images/bakery.png" alt="Bakery display">
+        </div>
+      </section>
+
+      <!-- SECTION 3 — Retail (FULL-WIDTH GREY BACKGROUND) -->
+      <section class="bio-section right-img section-3">
+        <div class="container-about">
+          <div class="left-text justify-text">
+            <h2 class="center-text">Retail Career</h2>
+            <p>
+              I later moved into the retail industry, starting in coffee shops
+              before progressing into large retail chains. I eventually became a
+              manager responsible for a business generating over one million
+              dollars annually.
+            </p>
+          </div>
+          <img src="images/retail.png" alt="Retail store environment">
+        </div>
+      </section>
+
+      <!-- SECTION 4 — NSW Health (default background) -->
+      <section class="bio-section left-img section-4">
+        <div class="container-about">
+          <div class="right-text justify-text">
+            <h2 class="center-text">NSW Health</h2>
+            <p>
+              I then moved into the NSW Health hospital system as an orderly and
+              worked my way up to supervising over 150 orderlies. During this
+              time, I completed a Diploma of Business Management.
+            </p>
+          </div>
+          <img src="images/hospital.png" alt="Hospital building">
+        </div>
+      </section>
+
+      <!-- SECTION 5 — IT Career (default background) -->
+      <section class="bio-section left-img section-5">
+        <div class="container-about">
+          <img src="images/computers.png" alt="Computers and coding">
+          <div class="right-text justify-text">
+            <h2 class="center-text">Studying IT</h2>
+            <p>
+              Growing up, I always loved coding and began my path toward
+              completing a degree in IT. My goal is to work from home in
+              database development and data management.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+     FOOTER
+    ========================================================= -->
+    <footer class="site-footer">
+      <div class="footer-contact">
+        <span class="footer-phone"
+          >Phone: <a href="tel:0490853416">0490 853 416</a></span
+        >
+        <span class="footer-separator">|</span>
+        <span class="footer-email">
+          Email:
+          <a href="mailto:brownkevin113@gmail.com">brownkevin113@gmail.com</a>
+        </span>
+      </div>
+
+      <div class="footer-copy">&copy; Yurrawa Health Connect</div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- =========================================================
+     RESUME PAGE FOR YURRAWA HEALTH CONNECT
+     Created by: Kevin Brown
+     Date: March 2026
+     Description:
+     This HTML5 document represents the RESUME page for the
+     Yurrawa Health Connect portfolio. It demonstrates:
+     - Semantic HTML5 structure
+     - Internal, external, and inline CSS
+     - Horizontal navigation
+     - Lists, images, links, headings, and text formatting
+     - Compliance with all assignment requirements
+========================================================= -->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Yurrawa Health Connect | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =========================================================
+         INTERNAL STYLE SHEET (Footer Only)
+         Requirement:
+         - Demonstrate use of internal CSS for one section
+         - Footer styles kept separate from external stylesheet
+    ========================================================= -->
+    <style>
+      /* Internal CSS for footer section */
+      .site-footer {
+        width: 100%;
+        background-color: #000;
+        color: #fff;
+        padding: 1.2rem 0;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .footer-contact {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .site-footer a {
+        color: #ffd54a;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-separator {
+        margin: 0 0.5rem;
+        opacity: 0.7;
+      }
+    </style>
+
+    <!-- =========================================================
+         EXTERNAL CSS FILE
+         - Contains full site layout, colours, typography,
+           responsive behaviour, and component styling
+    ========================================================= -->
+    <link rel="stylesheet" href="CSS/portfolio.css">
+  </head>
+
+  <body>
+    <!-- =============================================================
+    HEADER / NAVIGATION
+    Purpose:
+    - Fixed top navigation bar
+    - Contains logo, desktop nav, and mobile menu
+    ============================================================ -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <!-- ===========================
+           LOGO + SITE TITLE
+          ============================ -->
+          <div class="logo">
+            <img
+              src="images/logo.png"
+              alt="Yurrawa Health Logo"
+              class="site-logo"
+            >
+            <span class="site-title">Yurrawa Health Connect</span>
+          </div>
+
+          <!-- ===========================
+           MOBILE MENU TOGGLE (HAMBURGER)
+          ============================ -->
+          <input type="checkbox" id="menu-toggle">
+          <label for="menu-toggle" class="hamburger mobile-only">☰</label>
+
+          <!-- ===========================
+           DESKTOP NAVIGATION
+          ============================ -->
+          <div class="nav-links desktop-only">
+            <!-- Dropdown Navigation -->
+            <div class="dropdown">
+              <a href="index.html" class="nav-link">Home</a>
+
+              <!-- Submenu -->
+              <ul class="dropdown-menu">
+                <li><a href="#hero">Hero</a></li>
+                <li><a href="#portrait">Team</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#community">Community</a></li>
+              </ul>
+            </div>
+
+            <!-- Standard Navigation Links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           MOBILE NAVIGATION PANEL
+           Controlled by checkbox
+          ============================ -->
+          <div class="mobile-menu">
+            <!-- Close button (KEEP THIS) -->
+            <label for="menu-toggle" class="close-btn">✕</label>
+
+            <!-- Home menu item with submenu -->
+            <div class="menu-item">
+              <!-- Top row (Home link) -->
+              <div class="menu-top">
+                <a href="index.html" class="menu-link">Home</a>
+              </div>
+
+              <!-- Submenu -->
+              <div class="submenu">
+                <a href="index.html#hero">Hero</a>
+                <a href="index.html#portrait">Team</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#impact">Impact</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#community">Community</a>
+              </div>
+            </div>
+
+            <!-- Other links -->
+            <a href="kb_A2_about.html" class="nav-link">About</a>
+            <a href="kb_A2_resume.html" class="nav-link">Resume</a>
+            <a href="kb_A2_web_skills.html" class="nav-link">Web Skills</a>
+          </div>
+
+          <!-- ===========================
+           JS: CLOSE MOBILE MENU ON LINK CLICK HAD TO USE FOR SECTION LIMKS
+           Reason: CSS cannot uncheck a checkbox when a link is clicked
+           CSS also cannot detect click events beyond hover/focus
+           JS handles this reliably for both page navigation and section links
+          ============================ -->
+          <script>
+            document.querySelectorAll(".mobile-menu a").forEach((link) => {
+              link.addEventListener("click", () => {
+                document.getElementById("menu-toggle").checked = false;
+              });
+            });
+          </script>
+        </nav>
+      </div>
+    </header>
+    <!-- =========================================================
+     RESUME PAGE CONTENT
+     Heading: Resume
+     Source: Kevin_Brown_Resume.docx
+    ========================================================= -->
+
+    <main class="resume-page">
+      <section class="resume-header">
+        <h1>Resume</h1>
+        <p><strong>Kevin Brown</strong></p>
+        <p>
+          Phone: <a href="tel:0490853416">0490 853 416</a> | Email:
+          <a href="mailto:brownkevin113@gmail.com">brownkevin113@gmail.com</a>
+        </p>
+        <p>Colyton, NSW 2760</p>
+      </section>
+
+      <!-- ============================
+       SUMMARY
+      ============================= -->
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>
+          Dedicated and adaptable professional with a proactive attitude and the
+          ability to learn quickly. Strong work ethic and effective
+          communication skills. Eager to contribute to a dynamic team and
+          support organizational goals.
+        </p>
+      </section>
+
+      <!-- ============================
+       SKILLS
+      ============================= -->
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <ol>
+          <li>Budget management</li>
+          <li>Leadership</li>
+          <li>Wages and rostering</li>
+          <li>Communication</li>
+          <li>Complaints resolution</li>
+          <li>Production controls</li>
+          <li>Quality controls</li>
+          <li>Training</li>
+          <li>Supervising</li>
+          <li>HR functions</li>
+          <li>Recruitment</li>
+          <li>Performance management</li>
+        </ol>
+      </section>
+
+      <!-- ============================
+       EXPERIENCE
+      ============================= -->
+      <section class="resume-section">
+        <h2>Experience</h2>
+
+        <article>
+          <h3>Westmead Orderly Services Supervisor — NSW Health WSLHD</h3>
+          <p><em>01/2015 – Current</em></p>
+          <p>Filled in for Senior Supervisor until 2023.</p>
+        </article>
+
+        <article>
+          <h3>Full‑time Carer</h3>
+          <p><em>01/2012 – 01/2015</em></p>
+          <p>Cared for my son, who had sleep apnoea until age three.</p>
+        </article>
+
+        <article>
+          <h3>Store Manager — Super Cheap Auto, Lakemba</h3>
+          <p><em>01/2007 – 01/2011</em></p>
+        </article>
+
+        <article>
+          <h3>
+            Baker & Acting Manager — Coles Supermarkets, St Marys & Mt Druitt
+          </h3>
+          <p><em>01/2004 – 01/2006</em></p>
+        </article>
+
+        <article>
+          <h3>Store Manager — Red Rooster (Various Locations)</h3>
+          <p><em>01/2002 – 01/2004</em></p>
+        </article>
+
+        <article>
+          <h3>Store Manager — Hungry Jacks, East Maitland</h3>
+          <p><em>01/2001 – 01/2002</em></p>
+        </article>
+
+        <article>
+          <h3>Store Manager — Red Rooster, Carramar</h3>
+          <p><em>01/1991 – 01/2001</em></p>
+        </article>
+
+        <article>
+          <h3>Environment Services Supervisor — NSW Health WSLHD, Mt Druitt</h3>
+          <p><em>Current</em></p>
+        </article>
+
+        <article>
+          <h3>Business Manager — Boost Juice, Macquarie</h3>
+          <p><em>01/2007</em></p>
+        </article>
+      </section>
+
+      <!-- ============================
+       EDUCATION
+  ============================= -->
+      <section class="resume-section">
+        <h2>Education & Training</h2>
+        <ul>
+          <li>Bakery Certificate — 1992</li>
+          <li>Diploma of Leadership and Management — 2019</li>
+          <li>Bachelor of Information Technology — Currently studying</li>
+        </ul>
+      </section>
+
+      <!-- ============================
+       ACCOMPLISHMENTS
+  ============================= -->
+      <section class="resume-section">
+        <h2>Accomplishments</h2>
+        <ul>
+          <li>Came Senior Orderly within one year at Westmead Hospital.</li>
+          <li>As Store Manager at Super Cheap Auto (2007–2011):</li>
+          <li>
+            30% increase in revenue year‑on‑year and 10% above budget
+            expectations (2010–11).
+          </li>
+          <li>No. 3 store AUS/NZ during 20% off promotion (April 2011).</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- =========================================================
+     FOOTER
+    ========================================================= -->
+    <footer class="site-footer">
+      <div class="footer-contact">
+        <span class="footer-phone"
+          >Phone: <a href="tel:0490853416">0490 853 416</a></span
+        >
+        <span class="footer-separator">|</span>
+        <span class="footer-email">
+          Email:
+          <a href="mailto:brownkevin113@gmail.com">brownkevin113@gmail.com</a>
+        </span>
+      </div>
+
+      <div class="footer-copy">&copy; Yurrawa Health Connect</div>
+    </footer>
+  </body>
+</html>
